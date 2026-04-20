@@ -1,5 +1,7 @@
 package com.fstg.mediatech.services;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.fstg.mediatech.dto.ClientRequestDto;
@@ -30,7 +32,12 @@ public class ClientServiceImpl2 implements ClientService{
     }
 
     @Override
-    public ClientResponseDto update(Integer id, ClientRequestDto clientRequestDto) {
+    public ClientResponseDto update( ClientRequestDto clientRequestDto, Integer id ) {
+        return null;
+    }
+
+    @Override
+    public List<ClientResponseDto> findAll() {
         return null;
     }
     

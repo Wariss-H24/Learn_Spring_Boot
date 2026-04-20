@@ -2,8 +2,7 @@ package com.fstg.mediatech.services;
 
 import com.fstg.mediatech.dto.ClientRequestDto;
 import com.fstg.mediatech.dto.ClientResponseDto;
-import com.fstg.mediatech.models.ClientEntity;
-
+import java.util.*;
 
 public interface ClientService {
 
@@ -15,5 +14,7 @@ public interface ClientService {
 
   void delete(Integer id);
 
-  ClientResponseDto update(Integer id, ClientRequestDto clientRequestDto);
+  ClientResponseDto update( ClientRequestDto clientRequestDto, Integer id );
+
+  List<ClientResponseDto> findAll();
 }
