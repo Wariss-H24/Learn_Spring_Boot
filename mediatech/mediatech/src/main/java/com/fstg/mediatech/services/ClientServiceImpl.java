@@ -1,32 +1,48 @@
 package com.fstg.mediatech.services;
 
 import org.springframework.stereotype.Service;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 
-import com.fstg.mediatech.dto.ClientRequestDto;
-import com.fstg.mediatech.dto.ClientResponseDto;
 
+import com.fstg.mediatech.dto.*;
+import com.fstg.mediatech.dao.*;
+import com.fstg.mediatech.models.ClientEntity;
 
 @Service("impl1")
 public class ClientServiceImpl implements ClientService{
 
-    @Override
-    public void delete(Integer id) {
-        
-    }
+    private ClientRepository clientRepository;
+    private ModelMapper modelMapper;
 
-    @Override
-    public ClientResponseDto findById(Integer id) {
-        return null;
-    }
-
-    @Override
-    public ClientResponseDto findByNom(String nom) {
-        return null;
+  
+    public ClientServiceImpl(ClientRepository clientRepository, ModelMapper modelMapper) {
+        this.clientRepository = clientRepository;
+        this.modelMapper = modelMapper;
     }
 
     @Override
     public ClientResponseDto save(ClientRequestDto clientRequestDto) {
-        return null;
+       ClientEntity clientEntity = modelMapper.map(clientRequestDto, ClientEntity.class);
+       ClientEntity saved = clientRepository.save(clientEntity);
+         return modelMapper.map(saved, ClientResponseDto.class);
+    }
+
+    @Override
+    public ClientResponseDto findById(Integer id) {
+        ClientEntity clientEntity = clientRepository.findById(id).orElseThrow(() -> new RuntimeException("Client not found"));
+        return modelMapper.map(clientEntity, ClientResponseDto.class);
+    }
+    
+    @Override
+    public ClientResponseDto findByNom(String nom) {
+        ClientEntity clientEntity = clientRepository.findByNom(nom);
+        return modelMapper.map(clientEntity, ClientResponseDto.class);
+    }
+    
+    @Override
+    public void delete(Integer id) {
+        clientRepository.deleteById(id);    
     }
 
     @Override

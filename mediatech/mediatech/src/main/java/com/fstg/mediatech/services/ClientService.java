@@ -16,7 +16,4 @@ public interface ClientService {
   void delete(Integer id);
 
   ClientResponseDto update(Integer id, ClientRequestDto clientRequestDto);
-
-  
-
 }
