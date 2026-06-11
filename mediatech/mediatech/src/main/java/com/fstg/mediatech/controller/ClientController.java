@@ -52,5 +52,4 @@ public class ClientController {
     public ClientResponseDto update(@RequestBody() ClientRequestDto clientRequestDto, @PathVariable() Integer id) {
         return clientService.update(clientRequestDto, id);
     }
-
 }
